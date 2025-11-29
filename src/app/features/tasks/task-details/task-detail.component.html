@@ -1,0 +1,12 @@
+<mat-card *ngIf="task">
+  <button mat-button (click)="router.navigate(['/'])">← Back</button>
+
+  <mat-card-title>{{ task.title }}</mat-card-title>
+  <mat-card-subtitle>{{ task.status }}</mat-card-subtitle>
+
+  <p>{{ task.description }}</p>
+  <p>Created: {{ task.createdAt | date : 'medium' }}</p>
+
+  <button mat-raised-button color="primary" (click)="edit()">Edit</button>
+  <button mat-raised-button color="warn" (click)="delete()">Delete</button>
+</mat-card>

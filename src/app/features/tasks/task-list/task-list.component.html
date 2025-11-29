@@ -1,0 +1,24 @@
+<div class="container">
+  <mat-form-field floatLabel="auto" appearance="outline" class="full-width">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Search</mat-label>
+    <input matInput [(ngModel)]="search" (ngModelChange)="applyFilters()" />
+  </mat-form-field>
+
+  <mat-form-field floatLabel="auto" appearance="outline" class="half-width" float-end>
+    <mat-label>Sort By</mat-label>
+    <mat-select [(ngModel)]="sort" (selectionChange)="applyFilters()">
+      <mat-option value="title">Title</mat-option>
+      <mat-option value="createdAt">Created</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="openDialog()">Add Task</button>
+
+  <mat-card class="task-card" *ngFor="let t of filtered | slice : 0 : 50">
+    <mat-card-title (click)="openDetails(t.id)" class="clickable">{{ t.title }}</mat-card-title>
+    <mat-card-subtitle>{{ t.status }}</mat-card-subtitle>
+
+    <button mat-button color="primary" (click)="openDialog(t)">Edit</button>
+  </mat-card>
+</div>

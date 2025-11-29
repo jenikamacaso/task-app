@@ -3,9 +3,9 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  template: `<router-outlet></router-outlet>`,
+  imports: [RouterOutlet]
 })
 export class App {
   protected readonly title = signal('task-app');

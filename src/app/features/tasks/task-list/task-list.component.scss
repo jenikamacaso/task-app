@@ -1,0 +1,24 @@
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: 50%;
+  float: right;
+}
+
+.task-card {
+  cursor: pointer;
+}
+
+.clickable {
+  cursor: pointer;
+}
